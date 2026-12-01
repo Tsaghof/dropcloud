@@ -1,0 +1,1376 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dani Maulana Tsaghof — Business Manager, Brand Strategist & Web Builder</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans, Inter, dan Playfair Display untuk aksen editorial -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '"Inter"', 'sans-serif'],
+            serif: ['"Playfair Display"', 'serif'],
+          },
+          colors: {
+            obsidian: '#09090B',
+            surfaceDark: '#121215',
+            surfaceLight: '#FAFAFA',
+            accentGold: '#D4A373',
+            accentSage: '#6B9080',
+          },
+          animation: {
+            'blob': 'blob 12s infinite alternate',
+            'blob-delayed': 'blob 15s infinite alternate-reverse',
+          },
+          keyframes: {
+            blob: {
+              '0%': { transform: 'translate(0px, 0px) scale(1)' },
+              '50%': { transform: 'translate(25px, -30px) scale(1.08)' },
+              '100%': { transform: 'translate(-20px, 20px) scale(0.95)' },
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Kustomisasi Scrollbar Minimalis */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(161, 161, 170, 0.35);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(161, 161, 170, 0.55);
+    }
+
+    /* Animasi Scroll Reveal yang Mulus */
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Efek Glassmorphism Halus */
+    .glass-nav {
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    .glass-card {
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    /* Transisi Filter Bento Card */
+    .project-card {
+      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+                  box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+                  border-color 0.3s ease;
+    }
+    .project-card:hover {
+      transform: translateY(-4px);
+    }
+  </style>
+</head>
+<body class="bg-[#F8F7F4] text-zinc-900 dark:bg-[#09090B] dark:text-zinc-100 font-sans antialiased selection:bg-zinc-900 selection:text-white dark:selection:bg-amber-200 dark:selection:text-zinc-950 transition-colors duration-500 overflow-x-hidden">
+
+  <!-- Background Ambient Gradient Mesh -->
+  <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+    <div class="absolute -top-32 -left-24 w-[28rem] h-[28rem] rounded-full bg-amber-200/35 dark:bg-amber-500/10 blur-[110px] animate-blob"></div>
+    <div class="absolute top-1/3 -right-24 w-[32rem] h-[32rem] rounded-full bg-stone-300/40 dark:bg-emerald-500/10 blur-[120px] animate-blob-delayed"></div>
+    <div class="absolute -bottom-32 left-1/3 w-[26rem] h-[26rem] rounded-full bg-orange-100/50 dark:bg-indigo-500/10 blur-[110px] animate-blob"></div>
+  </div>
+
+  <!-- =========================================================
+       NAVBAR (FLOATING GLASSMORPHISM)
+  ========================================================== -->
+  <header class="fixed top-0 inset-x-0 z-40 px-4 sm:px-6 pt-4">
+    <nav class="max-w-6xl mx-auto glass-nav bg-white/75 dark:bg-zinc-900/75 border border-zinc-200/70 dark:border-zinc-800/80 rounded-2xl px-4 sm:px-6 py-3.5 shadow-sm flex items-center justify-between transition-colors duration-300">
+      <!-- Brand / Monogram -->
+      <a href="#beranda" class="flex items-center gap-2.5 group">
+        <span class="w-9 h-9 rounded-xl bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 flex items-center justify-center font-serif italic font-semibold text-lg tracking-tight transition-transform duration-300 group-hover:scale-105">
+          D.
+        </span>
+        <div class="leading-tight">
+          <span class="block text-sm font-semibold tracking-tight">Dani Maulana</span>
+          <span class="block text-[11px] text-zinc-500 dark:text-zinc-400">Jakarta Selatan</span>
+        </div>
+      </a>
+
+      <!-- Desktop Links -->
+      <div class="hidden md:flex items-center gap-7 text-sm font-medium text-zinc-600 dark:text-zinc-300">
+        <a href="#tentang" class="hover:text-zinc-950 dark:hover:text-white transition-colors">Tentang</a>
+        <a href="#pengalaman" class="hover:text-zinc-950 dark:hover:text-white transition-colors">Perjalanan</a>
+        <a href="#proyek" class="hover:text-zinc-950 dark:hover:text-white transition-colors">Karya & Proyek</a>
+        <a href="#keahlian" class="hover:text-zinc-950 dark:hover:text-white transition-colors">Keahlian</a>
+        <a href="#kontak" class="hover:text-zinc-950 dark:hover:text-white transition-colors">Kontak</a>
+      </div>
+
+      <!-- Actions: Theme Toggle & Mobile Menu Button -->
+      <div class="flex items-center gap-2">
+        <button
+          id="theme-toggle"
+          type="button"
+          aria-label="Ubah Tema Terang/Gelap"
+          class="p-2.5 rounded-xl border border-zinc-200/80 dark:border-zinc-800 bg-white/80 dark:bg-zinc-800/70 text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-all"
+        >
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-300"></i>
+          <i data-lucide="moon" class="w-4 h-4 block dark:hidden text-zinc-700"></i>
+        </button>
+
+        <a
+          href="#kontak"
+          class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 text-xs font-semibold hover:opacity-90 transition-opacity"
+        >
+          <span>Kolaborasi</span>
+          <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+        </a>
+
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          aria-label="Buka Menu"
+          class="md:hidden p-2.5 rounded-xl border border-zinc-200/80 dark:border-zinc-800 bg-white/80 dark:bg-zinc-800/70 text-zinc-700 dark:text-zinc-200"
+        >
+          <i data-lucide="menu" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Dropdown Menu -->
+    <div
+      id="mobile-menu"
+      class="hidden md:hidden max-w-6xl mx-auto mt-2 glass-nav bg-white/95 dark:bg-zinc-900/95 border border-zinc-200/80 dark:border-zinc-800 rounded-2xl p-4 shadow-lg"
+    >
+      <div class="flex flex-col space-y-2 text-sm font-medium">
+        <a href="#tentang" class="mobile-link px-3 py-2.5 rounded-xl hover:bg-zinc-100 dark:hover:bg-zinc-800/80 transition-colors">Tentang & Pendidikan</a>
+        <a href="#pengalaman" class="mobile-link px-3 py-2.5 rounded-xl hover:bg-zinc-100 dark:hover:bg-zinc-800/80 transition-colors">Pengalaman</a>
+        <a href="#proyek" class="mobile-link px-3 py-2.5 rounded-xl hover:bg-zinc-100 dark:hover:bg-zinc-800/80 transition-colors">Karya & Proyek</a>
+        <a href="#keahlian" class="mobile-link px-3 py-2.5 rounded-xl hover:bg-zinc-100 dark:hover:bg-zinc-800/80 transition-colors">Keahlian</a>
+        <a href="#kontak" class="mobile-link px-3 py-2.5 rounded-xl bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 text-center font-semibold mt-1">Hubungi Saya</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         1. HERO SECTION DENGAN FOTO PROFIL EDITORIAL
+    ========================================================== -->
+    <section id="beranda" class="pt-32 sm:pt-40 pb-20 sm:pb-28 px-4 sm:px-6">
+      <div class="max-w-6xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          
+          <!-- Kolom Kiri: Headline & Narasi Utama (7 Kolom) -->
+          <div class="lg:col-span-7">
+            <!-- Status Pill -->
+            <div class="reveal inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/80 dark:bg-zinc-900/80 border border-zinc-200/80 dark:border-zinc-800 text-xs font-medium text-zinc-600 dark:text-zinc-300 mb-7 shadow-sm">
+              <span class="relative flex h-2 w-2">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+              </span>
+              <span>Terbuka untuk Kolaborasi Bisnis, Strategi Brand & Proyek Digital</span>
+            </div>
+
+            <!-- Greeting & Main Headline -->
+            <p class="reveal text-sm sm:text-base font-medium text-zinc-500 dark:text-zinc-400 mb-3 tracking-wide">
+              Halo, saya <span class="text-zinc-900 dark:text-zinc-100 font-semibold">Dani Maulana Tsaghof</span> — berbasis di Jakarta Selatan.
+            </p>
+
+            <h1 class="reveal text-4xl sm:text-5xl lg:text-[3.75rem] font-semibold tracking-tight leading-[1.12] text-zinc-900 dark:text-white">
+              Menyatukan visi
+              <span class="font-serif italic font-normal text-zinc-600 dark:text-amber-200/90">bisnis, strategi brand,</span>
+              dan sistem digital yang berdampak.
+            </h1>
+
+            <p class="reveal mt-6 text-base sm:text-lg text-zinc-600 dark:text-zinc-400 max-w-2xl leading-relaxed">
+              Berperan sebagai <strong class="font-medium text-zinc-900 dark:text-zinc-200">Business Manager, Brand Strategist & Web Builder</strong>. Saya merancang operasional usaha yang terukur, membangun narasi merek yang relevan, serta menciptakan perangkat lunak berbasis web untuk efisiensi kerja nyata.
+            </p>
+
+            <!-- CTA Buttons -->
+            <div class="reveal mt-9 flex flex-wrap items-center gap-3.5">
+              <a
+                href="#proyek"
+                class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 text-sm font-semibold shadow-md shadow-zinc-900/10 dark:shadow-none hover:translate-y-[-2px] transition-all"
+              >
+                <span>Lihat Karya</span>
+                <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+              </a>
+              <a
+                href="#kontak"
+                class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl bg-white/80 dark:bg-zinc-900/80 border border-zinc-200 dark:border-zinc-800 text-zinc-800 dark:text-zinc-200 text-sm font-semibold hover:bg-white dark:hover:bg-zinc-800/90 transition-all"
+              >
+                <span>Hubungi Saya</span>
+                <i data-lucide="send" class="w-4 h-4"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Kolom Kanan: Bingkai Foto Profil Editorial Modern (5 Kolom) -->
+          <div class="lg:col-span-5 reveal">
+            <div class="relative max-w-sm mx-auto lg:ml-auto group">
+              <!-- Dekorasi Bingkai Lapisan Belakang (Editorial Offset Frame) -->
+              <div class="absolute -inset-2.5 rounded-[2rem] bg-gradient-to-tr from-stone-300/70 via-amber-200/50 to-transparent dark:from-zinc-800 dark:via-amber-500/15 dark:to-transparent -rotate-2 transition-transform duration-500 group-hover:rotate-0"></div>
+
+              <!-- Kartu Bingkai Foto Utama -->
+              <div class="relative rounded-[1.75rem] overflow-hidden bg-zinc-200 dark:bg-zinc-900 border border-zinc-300/80 dark:border-zinc-800 shadow-2xl shadow-zinc-900/10 dark:shadow-black/50 aspect-[4/5]">
+                <!-- Gambar Utama: Menggunakan PHOTO-2026-12-02-01-11-20.jpg dengan fokus subjek -->
+                <img
+                  id="hero-profile-img"
+                  src="PHOTO-2026-12-02-01-11-20.jpg"
+                  alt="Dani Maulana Tsaghof — Portrait"
+                  onerror="this.onerror=null; this.src='https://placehold.co/800x1000/27272a/f4f4f5?text=Dani+Maulana+Tsaghof';"
+                  class="w-full h-full object-cover object-[42%_48%] transition-transform duration-700 ease-out group-hover:scale-105"
+                />
+
+                <!-- Gradasi Gelap Halus di Bagian Bawah Foto agar Keterangan Terbaca Jelas -->
+                <div class="absolute inset-0 bg-gradient-to-t from-zinc-950/80 via-zinc-950/15 to-transparent pointer-events-none"></div>
+
+                <!-- Tombol Opsional 'Ganti Foto' di Pojok Kanan Atas -->
+                <div class="absolute top-4 right-4 z-10 flex items-center gap-1.5">
+                  <label
+                    for="photo-upload-input"
+                    title="Ganti foto profil secara lokal"
+                    class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-zinc-950/65 hover:bg-zinc-950/85 backdrop-blur-md border border-white/15 text-white text-[11px] font-medium transition-all shadow-sm"
+                  >
+                    <i data-lucide="camera" class="w-3.5 h-3.5 text-amber-300"></i>
+                    <span>Ganti Foto</span>
+                  </label>
+                  <input
+                    id="photo-upload-input"
+                    type="file"
+                    accept="image/*"
+                    class="hidden"
+                  />
+                </div>
+
+                <!-- Overlay Identitas Editorial di Bagian Bawah Bingkai -->
+                <div class="absolute bottom-0 inset-x-0 p-5 sm:p-6 text-white flex items-end justify-between gap-3">
+                  <div>
+                    <p class="text-[11px] uppercase tracking-widest text-amber-200/90 font-medium">
+                      Founder & Strategist
+                    </p>
+                    <p class="mt-0.5 text-base sm:text-lg font-semibold tracking-tight">
+                      Dani Maulana Tsaghof
+                    </p>
+                    <p class="text-xs text-zinc-300 flex items-center gap-1 mt-0.5">
+                      <i data-lucide="map-pin" class="w-3 h-3 text-amber-300"></i>
+                      <span>Jakarta Selatan, ID</span>
+                    </p>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-lg bg-white/15 backdrop-blur-md border border-white/15 text-[11px] font-serif italic text-amber-100 shrink-0">
+                    Est. 2022
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Editorial Highlight Strip -->
+        <div class="reveal mt-16 sm:mt-20 grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="glass-card bg-white/70 dark:bg-zinc-900/60 border border-zinc-200/70 dark:border-zinc-800/80 rounded-2xl p-5">
+            <p class="text-xs uppercase tracking-wider text-zinc-400 dark:text-zinc-500 font-medium">Fokus Utama</p>
+            <p class="mt-1.5 text-sm sm:text-base font-semibold">Operasional & Ritel</p>
+            <p class="mt-1 text-xs text-zinc-500 dark:text-zinc-400">Manajemen stok, kas & pertumbuhan</p>
+          </div>
+          <div class="glass-card bg-white/70 dark:bg-zinc-900/60 border border-zinc-200/70 dark:border-zinc-800/80 rounded-2xl p-5">
+            <p class="text-xs uppercase tracking-wider text-zinc-400 dark:text-zinc-500 font-medium">Sistem Digital</p>
+            <p class="mt-1.5 text-sm sm:text-base font-semibold">Custom Web & POS</p>
+            <p class="mt-1 text-xs text-zinc-500 dark:text-zinc-400">HTML, Firebase & Google Sheets</p>
+          </div>
+          <div class="glass-card bg-white/70 dark:bg-zinc-900/60 border border-zinc-200/70 dark:border-zinc-800/80 rounded-2xl p-5">
+            <p class="text-xs uppercase tracking-wider text-zinc-400 dark:text-zinc-500 font-medium">Brand & Visual</p>
+            <p class="mt-1.5 text-sm sm:text-base font-semibold">Strategi & Identitas</p>
+            <p class="mt-1 text-xs text-zinc-500 dark:text-zinc-400">Positioning produk & kampanye digital</p>
+          </div>
+          <div class="glass-card bg-white/70 dark:bg-zinc-900/60 border border-zinc-200/70 dark:border-zinc-800/80 rounded-2xl p-5">
+            <p class="text-xs uppercase tracking-wider text-zinc-400 dark:text-zinc-500 font-medium">Skala Event</p>
+            <p class="mt-1.5 text-sm sm:text-base font-semibold">Koordinasi Nasional</p>
+            <p class="mt-1 text-xs text-zinc-500 dark:text-zinc-400">Logistik & akomodasi POPNAS 2025</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         2. ABOUT & EDUCATION SECTION
+    ========================================================== -->
+    <section id="tentang" class="py-20 sm:py-28 px-4 sm:px-6 border-t border-zinc-200/60 dark:border-zinc-800/60">
+      <div class="max-w-6xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          <!-- Left Column: Narrative Profile -->
+          <div class="lg:col-span-7 reveal">
+            <span class="text-xs font-semibold uppercase tracking-widest text-zinc-400 dark:text-zinc-500">01 — Tentang Saya</span>
+            <h2 class="mt-3 text-3xl sm:text-4xl font-semibold tracking-tight leading-tight">
+              Persimpangan antara <span class="font-serif italic font-normal">logika teknis</span> dan <span class="font-serif italic font-normal">ketajaman manajerial</span>.
+            </h2>
+
+            <div class="mt-6 space-y-4 text-zinc-600 dark:text-zinc-400 text-sm sm:text-base leading-relaxed">
+              <p>
+                Perjalanan saya dimulai dari fondasi teknis di bidang <strong>Teknik Komputer & Jaringan</strong>, yang membentuk pola pikir terstruktur dalam memecahkan masalah serta membangun solusi berbasis teknologi. Minat tersebut kemudian berkembang ke dunia kewirausahaan nyata ketika saya mendirikan dan mengelola operasional bisnis ritel sejak 2022.
+              </p>
+              <p>
+                Saat ini, saya memperdalam keilmuan <strong>Manajemen (konsentrasi SDM & Akuntansi) di IBI Kosgoro 1957</strong>. Kombinasi latar belakang teknologi dan tata kelola bisnis memungkinkan saya tidak hanya merancang strategi pemasaran dan alur operasional tim, tetapi juga membangun sendiri alat bantu digital—seperti aplikasi kasir (POS) terintegrasi cloud—yang langsung menjawab kebutuhan lapangan.
+              </p>
+            </div>
+
+            <!-- Core Pillars -->
+            <div class="mt-8 pt-6 border-t border-zinc-200/70 dark:border-zinc-800/80 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="flex items-start gap-3">
+                <div class="p-2.5 rounded-xl bg-amber-100/70 dark:bg-amber-500/10 text-amber-800 dark:text-amber-300 shrink-0">
+                  <i data-lucide="compass" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <h3 class="text-sm font-semibold">Pendekatan Praktis & Terukur</h3>
+                  <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">Keputusan bisnis berbasis pencatatan keuangan, analisis SDM, dan data inventaris rapi.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <div class="p-2.5 rounded-xl bg-emerald-100/70 dark:bg-emerald-500/10 text-emerald-800 dark:text-emerald-300 shrink-0">
+                  <i data-lucide="layers" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <h3 class="text-sm font-semibold">Eksekusi Lintas Disiplin</h3>
+                  <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">Mampu menjembatani tim kreatif, operasional lapangan, hingga teknis web.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Education Cards -->
+          <div class="lg:col-span-5 reveal space-y-4">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-semibold uppercase tracking-widest text-zinc-400 dark:text-zinc-500">Riwayat Pendidikan</span>
+              <i data-lucide="graduation-cap" class="w-4 h-4 text-zinc-400"></i>
+            </div>
+
+            <!-- Card Pendidikan 1 -->
+            <div class="glass-card bg-white/80 dark:bg-zinc-900/70 border border-zinc-200/80 dark:border-zinc-800 rounded-3xl p-6 shadow-sm">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900">
+                  2023 – Sekarang
+                </span>
+                <span class="px-2.5 py-1 rounded-lg bg-amber-100/80 dark:bg-amber-500/15 text-amber-900 dark:text-amber-300 text-xs font-semibold">
+                  Semester 6 • IPK 3.60
+                </span>
+              </div>
+              <h3 class="mt-4 text-lg font-semibold">IBI Kosgoro 1957</h3>
+              <p class="text-sm font-medium text-zinc-700 dark:text-zinc-300 mt-0.5">
+                Sarjana Manajemen (S1)
+              </p>
+              <p class="mt-2 text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
+                Konsentrasi <strong>Manajemen Sumber Daya Manusia (SDM) & Akuntansi</strong>. Aktif dalam riset organisasi, perencanaan keuangan usaha, dan efisiensi operasional.
+              </p>
+            </div>
+
+            <!-- Card Pendidikan 2 -->
+            <div class="glass-card bg-white/80 dark:bg-zinc-900/70 border border-zinc-200/80 dark:border-zinc-800 rounded-3xl p-6 shadow-sm">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-3 py-1 rounded-full text-[11px] font-medium bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300">
+                  Lulus 2021
+                </span>
+                <span class="text-xs text-zinc-400">Kejuruan</span>
+              </div>
+              <h3 class="mt-4 text-lg font-semibold">SMKN 22 Jakarta</h3>
+              <p class="text-sm font-medium text-zinc-700 dark:text-zinc-300 mt-0.5">
+                Teknik Komputer dan Jaringan (TKJ)
+              </p>
+              <p class="mt-2 text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
+                Mempelajari infrastruktur jaringan, arsitektur sistem komputer, pemecahan masalah teknis, serta dasar-dasar pengembangan perangkat lunak.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. EXPERIENCE TIMELINE
+    ========================================================== -->
+    <section id="pengalaman" class="py-20 sm:py-28 px-4 sm:px-6 border-t border-zinc-200/60 dark:border-zinc-800/60">
+      <div class="max-w-6xl mx-auto">
+        <div class="max-w-2xl reveal">
+          <span class="text-xs font-semibold uppercase tracking-widest text-zinc-400 dark:text-zinc-500">02 — Perjalanan Karier & Peran</span>
+          <h2 class="mt-3 text-3xl sm:text-4xl font-semibold tracking-tight">
+            Pengalaman memimpin, merancang strategi, dan menggerakkan operasional.
+          </h2>
+        </div>
+
+        <!-- Timeline Container -->
+        <div class="mt-14 relative border-l border-zinc-300/80 dark:border-zinc-800 ml-3 sm:ml-6 space-y-10">
+          
+          <!-- Item 1 -->
+          <div class="reveal relative pl-8 sm:pl-12 group">
+            <span class="absolute -left-[7px] top-1.5 w-3.5 h-3.5 rounded-full bg-zinc-900 dark:bg-amber-300 ring-4 ring-[#F8F7F4] dark:ring-[#09090B] transition-transform group-hover:scale-125"></span>
+            <div class="glass-card bg-white/80 dark:bg-zinc-900/65 border border-zinc-200/80 dark:border-zinc-800 rounded-3xl p-6 sm:p-7 hover:border-zinc-300 dark:hover:border-zinc-700 transition-colors">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-semibold uppercase tracking-wider text-amber-700 dark:text-amber-300">Juni 2022 – Sekarang</span>
+                <span class="px-3 py-1 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-700 dark:text-emerald-300">Aktif • Kewirausahaan</span>
+              </div>
+              <h3 class="mt-2 text-xl font-semibold">Owner / Pengelola Bisnis</h3>
+              <p class="text-sm font-medium text-zinc-500 dark:text-zinc-400">Dropcloud Vapestore</p>
+              <p class="mt-3 text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed">
+                Memimpin keseluruhan operasional bisnis ritel mulai dari pengadaan produk, manajemen inventaris, penetapan strategi harga, hingga pelayanan pelanggan. Merancang roadmap pertumbuhan jangka panjang serta membangun sistem <strong>Point of Sale (POS) berbasis web</strong> yang terintegrasi secara *real-time* dengan Firebase Firestore, GitHub, dan Google Sheets.
+              </p>
+            </div>
+          </div>
+
+          <!-- Item 2 -->
+          <div class="reveal relative pl-8 sm:pl-12 group">
+            <span class="absolute -left-[7px] top-1.5 w-3.5 h-3.5 rounded-full bg-zinc-400 dark:bg-zinc-500 ring-4 ring-[#F8F7F4] dark:ring-[#09090B] group-hover:bg-zinc-900 dark:group-hover:bg-amber-300 transition-colors"></span>
+            <div class="glass-card bg-white/80 dark:bg-zinc-900/65 border border-zinc-200/80 dark:border-zinc-800 rounded-3xl p-6 sm:p-7 hover:border-zinc-300 dark:hover:border-zinc-700 transition-colors">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">2025 – Sekarang</span>
+                <span class="px-3 py-1 rounded-full text-xs font-medium bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300">Operasional & Pengembangan</span>
+              </div>
+              <h3 class="mt-2 text-xl font-semibold">Staff / Operasional</h3>
+              <p class="text-sm font-medium text-zinc-500 dark:text-zinc-400">Tesyou Pelatihan Fisik & Atlet</p>
+              <p class="mt-3 text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed">
+                Terlibat langsung dalam tata kelola operasional harian, penjadwalan program latihan, serta pengembangan model layanan pelatihan fisik yang terstruktur bagi atlet dan peserta kebugaran.
+              </p>
+            </div>
+          </div>
+
+          <!-- Item 3 -->
+          <div class="reveal relative pl-8 sm:pl-12 group">
+            <span class="absolute -left-[7px] top-1.5 w-3.5 h-3.5 rounded-full bg-zinc-400 dark:bg-zinc-500 ring-4 ring-[#F8F7F4] dark:ring-[#09090B] group-hover:bg-zinc-900 dark:group-hover:bg-amber-300 transition-colors"></span>
+            <div class="glass-card bg-white/80 dark:bg-zinc-900/65 border border-zinc-200/80 dark:border-zinc-800 rounded-3xl p-6 sm:p-7 hover:border-zinc-300 dark:hover:border-zinc-700 transition-colors">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">November 2025 – Januari 2026</span>
+                <span class="px-3 py-1 rounded-full text-xs font-medium bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300">Project-Based</span>
+              </div>
+              <h3 class="mt-2 text-xl font-semibold">Brand Strategist & Marketing</h3>
+              <p class="text-sm font-medium text-zinc-500 dark:text-zinc-400">Noire Parfume Balm</p>
+              <p class="mt-3 text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed">
+                Merancang fondasi strategi *branding*, narasi komunikasi produk, dan kampanye pemasaran digital untuk memperkenalkan produk parfum balm format *stick* yang praktis dan modern kepada audiens target.
+              </p>
+            </div>
+          </div>
+
+          <!-- Item 4 -->
+          <div class="reveal relative pl-8 sm:pl-12 group">
+            <span class="absolute -left-[7px] top-1.5 w-3.5 h-3.5 rounded-full bg-zinc-400 dark:bg-zinc-500 ring-4 ring-[#F8F7F4] dark:ring-[#09090B] group-hover:bg-zinc-900 dark:group-hover:bg-amber-300 transition-colors"></span>
+            <div class="glass-card bg-white/80 dark:bg-zinc-900/65 border border-zinc-200/80 dark:border-zinc-800 rounded-3xl p-6 sm:p-7 hover:border-zinc-300 dark:hover:border-zinc-700 transition-colors">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">2025</span>
+                <span class="px-3 py-1 rounded-full text-xs font-medium bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300">Event Nasional</span>
+              </div>
+              <h3 class="mt-2 text-xl font-semibold">LO Akomodasi</h3>
+              <p class="text-sm font-medium text-zinc-500 dark:text-zinc-400">POPNAS 2025 Jakarta (Pekan Olahraga Pelajar Nasional)</p>
+              <p class="mt-3 text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed">
+                Mengkoordinasikan kebutuhan akomodasi atlet, alur kedatangan-kepulangan, serta kelancaran logistik kontingen pada ajang olahraga pelajar tingkat nasional di Jakarta.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. FEATURED PROJECTS (BENTO GRID & MODAL DETAIL)
+    ========================================================== -->
+    <section id="proyek" class="py-20 sm:py-28 px-4 sm:px-6 border-t border-zinc-200/60 dark:border-zinc-800/60">
+      <div class="max-w-6xl mx-auto">
+        <!-- Header & Category Filter -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 reveal">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-widest text-zinc-400 dark:text-zinc-500">03 — Portofolio & Studi Kasus</span>
+            <h2 class="mt-3 text-3xl sm:text-4xl font-semibold tracking-tight">
+              Karya pilihan dalam tata letak <span class="font-serif italic font-normal">Bento</span>.
+            </h2>
+          </div>
+
+          <!-- Filter Buttons -->
+          <div id="filter-container" class="flex flex-wrap gap-2">
+            <button data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-xs font-semibold bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 transition-all">
+              Semua
+            </button>
+            <button data-filter="bisnis" class="filter-btn px-4 py-2 rounded-xl text-xs font-medium bg-white/80 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300 hover:border-zinc-400 transition-all">
+              Bisnis & Sistem
+            </button>
+            <button data-filter="branding" class="filter-btn px-4 py-2 rounded-xl text-xs font-medium bg-white/80 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300 hover:border-zinc-400 transition-all">
+              Branding & Kreatif
+            </button>
+            <button data-filter="event" class="filter-btn px-4 py-2 rounded-xl text-xs font-medium bg-white/80 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300 hover:border-zinc-400 transition-all">
+              Event
+            </button>
+          </div>
+        </div>
+
+        <!-- Bento Grid Layout -->
+        <div id="bento-grid" class="mt-10 grid grid-cols-1 md:grid-cols-6 gap-5">
+          
+          <!-- Project 1: Sistem POS Web & Sinkronisasi Cloud (4 cols) -->
+          <article
+            data-category="bisnis"
+            data-project="dropcloud-pos"
+            class="project-card reveal md:col-span-4 cursor-pointer group glass-card bg-white/85 dark:bg-zinc-900/75 border border-zinc-200/80 dark:border-zinc-800 rounded-3xl p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden"
+          >
+            <div class="absolute -right-12 -top-12 w-56 h-56 rounded-full bg-gradient-to-br from-amber-200/40 to-orange-100/20 dark:from-amber-500/10 dark:to-transparent blur-2xl pointer-events-none"></div>
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-amber-100/80 dark:bg-amber-500/15 text-amber-900 dark:text-amber-300">
+                  Bisnis & Sistem • 2022 – Sekarang
+                </span>
+                <span class="w-9 h-9 rounded-full border border-zinc-200 dark:border-zinc-700 flex items-center justify-center group-hover:bg-zinc-900 group-hover:text-white dark:group-hover:bg-zinc-100 dark:group-hover:text-zinc-900 transition-colors">
+                  <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                </span>
+              </div>
+
+              <h3 class="mt-6 text-2xl sm:text-3xl font-semibold tracking-tight">
+                Sistem POS Web & Sinkronisasi Cloud — Dropcloud Vapestore
+              </h3>
+              <p class="mt-3 text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-xl">
+                Merancang aplikasi Point of Sale (POS) berbasis web menggunakan HTML, Firebase Firestore, dan GitHub yang tersinkronisasi otomatis dengan Google Apps Script & Google Sheets untuk katalog produk serta laporan penjualan.
+              </p>
+            </div>
+
+            <div class="mt-8 pt-5 border-t border-zinc-200/70 dark:border-zinc-800 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex flex-wrap gap-2">
+                <span class="px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-800 text-[11px] font-medium">HTML & JS</span>
+                <span class="px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-800 text-[11px] font-medium">Firebase Firestore</span>
+                <span class="px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-800 text-[11px] font-medium">GitHub</span>
+                <span class="px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-800 text-[11px] font-medium">Apps Script & Sheets</span>
+              </div>
+              <span class="text-xs font-semibold text-zinc-900 dark:text-zinc-200 group-hover:underline">Lihat Studi Kasus →</span>
+            </div>
+          </article>
+
+          <!-- Project 2: Noire Parfume Balm (2 cols) -->
+          <article
+            data-category="branding"
+            data-project="noire"
+            class="project-card reveal md:col-span-2 cursor-pointer group glass-card bg-zinc-900 text-white dark:bg-zinc-900/95 border border-zinc-800 rounded-3xl p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden"
+          >
+            <div class="absolute -bottom-12 -right-12 w-44 h-44 rounded-full bg-amber-400/15 blur-2xl pointer-events-none"></div>
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-white/10 text-amber-200">
+                  Branding & Kreatif
+                </span>
+                <span class="w-9 h-9 rounded-full border border-zinc-700 flex items-center justify-center group-hover:bg-white group-hover:text-zinc-900 transition-colors">
+                  <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                </span>
+              </div>
+
+              <h3 class="mt-6 text-xl sm:text-2xl font-serif italic font-normal tracking-wide text-amber-100">
+                Noire Parfume Balm
+              </h3>
+              <p class="mt-3 text-sm text-zinc-300 leading-relaxed">
+                Brand strategy & kampanye produk parfum balm format <em>stick</em> yang praktis dan modern untuk pasar ritel.
+              </p>
+            </div>
+
+            <div class="mt-8 pt-4 border-t border-zinc-800 flex items-center justify-between">
+              <span class="text-[11px] text-zinc-400">Nov 2025 – Jan 2026</span>
+              <span class="text-xs font-semibold text-amber-200 group-hover:underline">Detail →</span>
+            </div>
+          </article>
+
+          <!-- Project 3: Roadmap Strategis 5 Tahun (2026–2031) & Manajemen Keuangan (3 cols) -->
+          <article
+            data-category="bisnis"
+            data-project="dropcloud-roadmap"
+            class="project-card reveal md:col-span-3 cursor-pointer group glass-card bg-white/85 dark:bg-zinc-900/75 border border-zinc-200/80 dark:border-zinc-800 rounded-3xl p-6 sm:p-7 flex flex-col justify-between"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-emerald-100/80 dark:bg-emerald-500/15 text-emerald-900 dark:text-emerald-300">
+                  Bisnis & Strategi
+                </span>
+                <span class="w-9 h-9 rounded-full border border-zinc-200 dark:border-zinc-700 flex items-center justify-center group-hover:bg-zinc-900 group-hover:text-white dark:group-hover:bg-zinc-100 dark:group-hover:text-zinc-900 transition-colors">
+                  <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                </span>
+              </div>
+              <h3 class="mt-5 text-xl font-semibold">Roadmap Strategis 5 Tahun (2026–2031) & Manajemen Keuangan</h3>
+              <p class="mt-2.5 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                Penyusunan rencana ekspansi jangka panjang Dropcloud Vapestore, proyeksi arus kas, pengendalian margin, dan strukturisasi tata kelola keuangan ritel.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-zinc-200/70 dark:border-zinc-800 flex items-center justify-between">
+              <span class="text-xs text-zinc-500">Dropcloud Vapestore</span>
+              <span class="text-xs font-semibold group-hover:underline">Lihat Studi Kasus →</span>
+            </div>
+          </article>
+
+          <!-- Project 4: Riset Akademik Manajemen SDM — PT. PLN (Persero) Cabang Ragunan (3 cols) -->
+          <article
+            data-category="bisnis"
+            data-project="pln-research"
+            class="project-card reveal md:col-span-3 cursor-pointer group glass-card bg-white/85 dark:bg-zinc-900/75 border border-zinc-200/80 dark:border-zinc-800 rounded-3xl p-6 sm:p-7 flex flex-col justify-between"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-indigo-100/80 dark:bg-indigo-500/15 text-indigo-900 dark:text-indigo-300">
+                  Riset Manajemen SDM
+                </span>
+                <span class="w-9 h-9 rounded-full border border-zinc-200 dark:border-zinc-700 flex items-center justify-center group-hover:bg-zinc-900 group-hover:text-white dark:group-hover:bg-zinc-100 dark:group-hover:text-zinc-900 transition-colors">
+                  <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                </span>
+              </div>
+              <h3 class="mt-5 text-xl font-semibold">Riset Akademik SDM — PT. PLN (Persero) Cabang Ragunan</h3>
+              <p class="mt-2.5 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                Studi kuantitatif mengenai pengaruh Lingkungan Kerja, <em>Service Training</em>, dan Pemberdayaan SDM terhadap kinerja pegawai pada PT. PLN (Persero) Cabang Ragunan.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-zinc-200/70 dark:border-zinc-800 flex items-center justify-between">
+              <span class="text-xs text-zinc-500">IBI Kosgoro 1957</span>
+              <span class="text-xs font-semibold group-hover:underline">Lihat Studi Kasus →</span>
+            </div>
+          </article>
+
+          <!-- Project 5: Identitas Visual & Konsep Media Sosial — Glowpop & clippercuan10 (3 cols) -->
+          <article
+            data-category="branding"
+            data-project="glowpop-clipper"
+            class="project-card reveal md:col-span-3 cursor-pointer group glass-card bg-white/85 dark:bg-zinc-900/75 border border-zinc-200/80 dark:border-zinc-800 rounded-3xl p-6 sm:p-7 flex flex-col justify-between"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-rose-100/80 dark:bg-rose-500/15 text-rose-900 dark:text-rose-300">
+                  Branding & Kreatif
+                </span>
+                <span class="w-9 h-9 rounded-full border border-zinc-200 dark:border-zinc-700 flex items-center justify-center group-hover:bg-zinc-900 group-hover:text-white dark:group-hover:bg-zinc-100 dark:group-hover:text-zinc-900 transition-colors">
+                  <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                </span>
+              </div>
+              <h3 class="mt-5 text-xl font-semibold">Identitas Visual & Konsep Media Sosial — Glowpop & clippercuan10</h3>
+              <p class="mt-2.5 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                Perancangan sistem identitas visual, logo, palet warna, dan konsep tata letak konten media sosial yang ekspresif dan konsisten.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-zinc-200/70 dark:border-zinc-800 flex items-center justify-between">
+              <span class="text-xs text-zinc-500">Visual & Social Media</span>
+              <span class="text-xs font-semibold group-hover:underline">Lihat Studi Kasus →</span>
+            </div>
+          </article>
+
+          <!-- Project 6: Koordinasi Akomodasi Atlet — POPNAS 2025 Jakarta (3 cols) -->
+          <article
+            data-category="event"
+            data-project="popnas"
+            class="project-card reveal md:col-span-3 cursor-pointer group glass-card bg-white/85 dark:bg-zinc-900/75 border border-zinc-200/80 dark:border-zinc-800 rounded-3xl p-6 sm:p-7 flex flex-col justify-between"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-sky-100/80 dark:bg-sky-500/15 text-sky-900 dark:text-sky-300">
+                  Event Nasional
+                </span>
+                <span class="w-9 h-9 rounded-full border border-zinc-200 dark:border-zinc-700 flex items-center justify-center group-hover:bg-zinc-900 group-hover:text-white dark:group-hover:bg-zinc-100 dark:group-hover:text-zinc-900 transition-colors">
+                  <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                </span>
+              </div>
+              <h3 class="mt-5 text-xl font-semibold">Koordinasi Akomodasi Atlet — POPNAS 2025 Jakarta</h3>
+              <p class="mt-2.5 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                Pengelolaan alur akomodasi atlet, penempatan penginapan, dan koordinasi logistik kontingen pada ajang Pekan Olahraga Pelajar Nasional 2025.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-zinc-200/70 dark:border-zinc-800 flex items-center justify-between">
+              <span class="text-xs text-zinc-500">Jakarta, 2025</span>
+              <span class="text-xs font-semibold group-hover:underline">Lihat Studi Kasus →</span>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. SKILLS & TOOLS (BENTO CAPABILITIES)
+    ========================================================== -->
+    <section id="keahlian" class="py-20 sm:py-28 px-4 sm:px-6 border-t border-zinc-200/60 dark:border-zinc-800/60">
+      <div class="max-w-6xl mx-auto">
+        <div class="max-w-2xl reveal">
+          <span class="text-xs font-semibold uppercase tracking-widest text-zinc-400 dark:text-zinc-500">04 — Kapabilitas & Keahlian</span>
+          <h2 class="mt-3 text-3xl sm:text-4xl font-semibold tracking-tight">
+            Perangkat keahlian untuk membangun, mengelola, dan menumbuhkan nilai.
+          </h2>
+        </div>
+
+        <div class="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- Skill 1 -->
+          <div class="reveal glass-card bg-white/80 dark:bg-zinc-900/70 border border-zinc-200/80 dark:border-zinc-800 rounded-3xl p-6">
+            <div class="w-11 h-11 rounded-2xl bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 flex items-center justify-center mb-5">
+              <i data-lucide="briefcase" class="w-5 h-5"></i>
+            </div>
+            <h3 class="text-lg font-semibold">Business Management & Strategy</h3>
+            <p class="mt-2 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              Perencanaan roadmap bisnis jangka panjang, pengawasan operasional harian, pengelolaan tim, serta riset SDM.
+            </p>
+            <div class="mt-4 flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-800 text-[11px] font-medium">5-Year Roadmap</span>
+              <span class="px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-800 text-[11px] font-medium">Retail Growth</span>
+              <span class="px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-800 text-[11px] font-medium">HR & Operations</span>
+            </div>
+          </div>
+
+          <!-- Skill 2 -->
+          <div class="reveal glass-card bg-white/80 dark:bg-zinc-900/70 border border-zinc-200/80 dark:border-zinc-800 rounded-3xl p-6">
+            <div class="w-11 h-11 rounded-2xl bg-amber-100 dark:bg-amber-500/15 text-amber-800 dark:text-amber-300 flex items-center justify-center mb-5">
+              <i data-lucide="sparkles" class="w-5 h-5"></i>
+            </div>
+            <h3 class="text-lg font-semibold">Brand & Digital Marketing</h3>
+            <p class="mt-2 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              Perumusan identitas merek, <em>product positioning</em>, penyusunan kampanye digital, hingga konsep visual media sosial.
+            </p>
+            <div class="mt-4 flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-800 text-[11px] font-medium">Brand Positioning</span>
+              <span class="px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-800 text-[11px] font-medium">Campaign Strategy</span>
+              <span class="px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-800 text-[11px] font-medium">Visual Identity</span>
+            </div>
+          </div>
+
+          <!-- Skill 3 -->
+          <div class="reveal glass-card bg-white/80 dark:bg-zinc-900/70 border border-zinc-200/80 dark:border-zinc-800 rounded-3xl p-6">
+            <div class="w-11 h-11 rounded-2xl bg-emerald-100 dark:bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 flex items-center justify-center mb-5">
+              <i data-lucide="code-2" class="w-5 h-5"></i>
+            </div>
+            <h3 class="text-lg font-semibold">Web Development & Cloud Sync</h3>
+            <p class="mt-2 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              Pembuatan aplikasi web kasir (POS), integrasi database Firestore, deployment GitHub, dan otomatisasi Google Sheets.
+            </p>
+            <div class="mt-4 flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-800 text-[11px] font-medium">HTML / JS</span>
+              <span class="px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-800 text-[11px] font-medium">Firebase Firestore</span>
+              <span class="px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-800 text-[11px] font-medium">Google Apps Script</span>
+            </div>
+          </div>
+
+          <!-- Skill 4 -->
+          <div class="reveal glass-card bg-white/80 dark:bg-zinc-900/70 border border-zinc-200/80 dark:border-zinc-800 rounded-3xl p-6">
+            <div class="w-11 h-11 rounded-2xl bg-sky-100 dark:bg-sky-500/15 text-sky-800 dark:text-sky-300 flex items-center justify-center mb-5">
+              <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
+            </div>
+            <h3 class="text-lg font-semibold">Financial & Inventory Management</h3>
+            <p class="mt-2 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              Pencatatan arus kas, pembukuan dasar akuntansi usaha, kontrol perputaran stok katalog, dan analisis margin keuntungan.
+            </p>
+            <div class="mt-4 flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-800 text-[11px] font-medium">Cashflow Tracking</span>
+              <span class="px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-800 text-[11px] font-medium">Stock Control</span>
+              <span class="px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-800 text-[11px] font-medium">Google Sheets</span>
+            </div>
+          </div>
+
+          <!-- Skill 5 -->
+          <div class="reveal sm:col-span-2 lg:col-span-2 glass-card bg-white/80 dark:bg-zinc-900/70 border border-zinc-200/80 dark:border-zinc-800 rounded-3xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="w-11 h-11 rounded-2xl bg-purple-100 dark:bg-purple-500/15 text-purple-800 dark:text-purple-300 flex items-center justify-center mb-5">
+                <i data-lucide="calendar-check-2" class="w-5 h-5"></i>
+              </div>
+              <h3 class="text-lg font-semibold">Event & Accommodation Operations</h3>
+              <p class="mt-2 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-2xl">
+                Koordinasi lapangan berskala besar, manajemen akomodasi atlet dan kontingen, komunikasi lintas pihak (<em>liaison</em>), dan mitigasi kendala logistik secara sigap pada acara resmi tingkat nasional.
+              </p>
+            </div>
+            <div class="mt-4 flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-800 text-[11px] font-medium">Liaison Officer</span>
+              <span class="px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-800 text-[11px] font-medium">Hospitality & Logistics</span>
+              <span class="px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-800 text-[11px] font-medium">Stakeholder Coordination</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         6. CONTACT SECTION & INTERACTIVE FORM
+    ========================================================== -->
+    <section id="kontak" class="py-20 sm:py-28 px-4 sm:px-6 border-t border-zinc-200/60 dark:border-zinc-800/60">
+      <div class="max-w-6xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+          
+          <!-- Left Column: Direct Contact Cards (Click to Copy) -->
+          <div class="lg:col-span-5 reveal space-y-6">
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-widest text-zinc-400 dark:text-zinc-500">05 — Mari Terhubung</span>
+              <h2 class="mt-3 text-3xl sm:text-4xl font-semibold tracking-tight">
+                Punya ide proyek atau peluang <span class="font-serif italic font-normal">kolaborasi?</span>
+              </h2>
+              <p class="mt-3 text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                Silakan hubungi saya secara langsung melalui email, WhatsApp, atau kirimkan detail kebutuhan Anda lewat formulir di samping. Klik kartu kontak untuk menyalin cepat.
+              </p>
+            </div>
+
+            <!-- Copyable Email Card -->
+            <div
+              onclick="copyToClipboard('dani.10maulana@gmail.com', 'Alamat email berhasil disalin!')"
+              role="button"
+              tabindex="0"
+              class="cursor-pointer group glass-card bg-white/85 dark:bg-zinc-900/75 border border-zinc-200/80 dark:border-zinc-800 hover:border-zinc-400 dark:hover:border-zinc-600 rounded-2xl p-5 flex items-center justify-between transition-all"
+            >
+              <div class="flex items-center gap-4 min-w-0">
+                <div class="w-11 h-11 rounded-xl bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center shrink-0">
+                  <i data-lucide="mail" class="w-5 h-5 text-zinc-700 dark:text-zinc-200"></i>
+                </div>
+                <div class="min-w-0">
+                  <span class="block text-xs text-zinc-400">Email (Klik untuk salin)</span>
+                  <span class="block text-sm sm:text-base font-semibold truncate">dani.10maulana@gmail.com</span>
+                </div>
+              </div>
+              <span class="p-2 rounded-lg text-zinc-400 group-hover:text-zinc-900 dark:group-hover:text-white transition-colors shrink-0">
+                <i data-lucide="copy" class="w-4 h-4"></i>
+              </span>
+            </div>
+
+            <!-- Copyable WhatsApp Card -->
+            <div
+              onclick="copyToClipboard('087786556145', 'Nomor WhatsApp berhasil disalin!')"
+              role="button"
+              tabindex="0"
+              class="cursor-pointer group glass-card bg-white/85 dark:bg-zinc-900/75 border border-zinc-200/80 dark:border-zinc-800 hover:border-zinc-400 dark:hover:border-zinc-600 rounded-2xl p-5 flex items-center justify-between transition-all"
+            >
+              <div class="flex items-center gap-4 min-w-0">
+                <div class="w-11 h-11 rounded-xl bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 flex items-center justify-center shrink-0">
+                  <i data-lucide="phone" class="w-5 h-5"></i>
+                </div>
+                <div class="min-w-0">
+                  <span class="block text-xs text-zinc-400">WhatsApp / Telepon (Klik untuk salin)</span>
+                  <span class="block text-sm sm:text-base font-semibold">087786556145</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <a
+                  href="https://wa.me/6287786556145"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onclick="event.stopPropagation()"
+                  title="Chat langsung di WhatsApp"
+                  class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-medium hover:bg-emerald-700 transition-colors"
+                >
+                  Chat
+                </a>
+                <span class="p-2 rounded-lg text-zinc-400 group-hover:text-zinc-900 dark:group-hover:text-white transition-colors">
+                  <i data-lucide="copy" class="w-4 h-4"></i>
+                </span>
+              </div>
+            </div>
+
+            <!-- Location Card -->
+            <div class="glass-card bg-white/60 dark:bg-zinc-900/50 border border-zinc-200/70 dark:border-zinc-800/80 rounded-2xl p-5 flex items-center gap-4">
+              <div class="w-11 h-11 rounded-xl bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center shrink-0">
+                <i data-lucide="map-pin" class="w-5 h-5 text-zinc-700 dark:text-zinc-200"></i>
+              </div>
+              <div>
+                <span class="block text-xs text-zinc-400">Domisili</span>
+                <span class="block text-sm sm:text-base font-semibold">Jakarta Selatan, Indonesia</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Interactive Message Form -->
+          <div class="lg:col-span-7 reveal">
+            <form
+              id="contact-form"
+              class="glass-card bg-white/85 dark:bg-zinc-900/75 border border-zinc-200/80 dark:border-zinc-800 rounded-3xl p-6 sm:p-9 shadow-sm space-y-5"
+            >
+              <div class="flex items-center justify-between border-b border-zinc-200/70 dark:border-zinc-800 pb-4">
+                <div>
+                  <h3 class="text-lg font-semibold">Kirim Pesan Langsung</h3>
+                  <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">Pesan dapat diteruskan langsung via WhatsApp atau klien Email Anda.</p>
+                </div>
+                <i data-lucide="message-square" class="w-5 h-5 text-zinc-400"></i>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="sender-name" class="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1.5">Nama Lengkap</label>
+                  <input
+                    id="sender-name"
+                    type="text"
+                    required
+                    placeholder="Masukkan nama Anda"
+                    class="w-full px-4 py-3 rounded-xl bg-zinc-50 dark:bg-zinc-950/70 border border-zinc-200 dark:border-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-zinc-900 dark:focus:ring-amber-200 transition-all"
+                  />
+                </div>
+                <div>
+                  <label for="sender-topic" class="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1.5">Topik Diskusi</label>
+                  <select
+                    id="sender-topic"
+                    class="w-full px-4 py-3 rounded-xl bg-zinc-50 dark:bg-zinc-950/70 border border-zinc-200 dark:border-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-zinc-900 dark:focus:ring-amber-200 transition-all"
+                  >
+                    <option value="Manajemen Bisnis & Operasional">Manajemen Bisnis & Operasional</option>
+                    <option value="Strategi Brand & Pemasaran">Strategi Brand & Pemasaran</option>
+                    <option value="Pembuatan Web / Sistem POS">Pembuatan Web / Sistem POS</option>
+                    <option value="Koordinasi Event / Lainnya">Koordinasi Event / Lainnya</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label for="sender-message" class="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1.5">Pesan / Ringkasan Kebutuhan</label>
+                <textarea
+                  id="sender-message"
+                  rows="4"
+                  required
+                  placeholder="Ceritakan singkat mengenai proyek, kebutuhan bisnis, atau rencana kolaborasi..."
+                  class="w-full px-4 py-3 rounded-xl bg-zinc-50 dark:bg-zinc-950/70 border border-zinc-200 dark:border-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-zinc-900 dark:focus:ring-amber-200 transition-all resize-none"
+                ></textarea>
+              </div>
+
+              <div class="flex flex-col sm:flex-row gap-3 pt-1">
+                <button
+                  type="submit"
+                  class="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 text-sm font-semibold hover:opacity-90 transition-opacity"
+                >
+                  <i data-lucide="send" class="w-4 h-4"></i>
+                  <span>Kirim via WhatsApp</span>
+                </button>
+                <button
+                  type="button"
+                  id="send-email-btn"
+                  class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl border border-zinc-200 dark:border-zinc-700 text-sm font-semibold hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
+                >
+                  <i data-lucide="mail" class="w-4 h-4"></i>
+                  <span>Buka di Email</span>
+                </button>
+              </div>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       FOOTER
+  ========================================================== -->
+  <footer class="border-t border-zinc-200/70 dark:border-zinc-800/70 py-8 px-4 sm:px-6">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500 dark:text-zinc-400">
+      <p>© <span id="year-now"></span> <strong>Dani Maulana Tsaghof</strong>. Seluruh hak cipta dilindungi.</p>
+      <div class="flex items-center gap-5">
+        <a href="#beranda" class="hover:text-zinc-900 dark:hover:text-white transition-colors">Kembali ke Atas ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       PROJECT CASE STUDY MODAL (POP-UP)
+  ========================================================== -->
+  <div
+    id="project-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-zinc-950/60 backdrop-blur-sm opacity-0 transition-opacity duration-300"
+    aria-modal="true"
+    role="dialog"
+  >
+    <div
+      id="modal-panel"
+      class="w-full max-w-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-3xl p-6 sm:p-8 shadow-2xl transform scale-95 transition-transform duration-300 max-h-[90vh] overflow-y-auto"
+    >
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <span id="modal-badge" class="inline-block px-3 py-1 rounded-full text-[11px] font-semibold bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300">
+            Kategori
+          </span>
+          <h3 id="modal-title" class="mt-3 text-2xl sm:text-3xl font-semibold tracking-tight">
+            Judul Proyek
+          </h3>
+          <p id="modal-subtitle" class="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
+            Peran & Periode
+          </p>
+        </div>
+        <button
+          id="close-modal-btn"
+          type="button"
+          aria-label="Tutup Detail Proyek"
+          class="p-2.5 rounded-xl bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors shrink-0"
+        >
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="mt-6 space-y-5 text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed">
+        <div>
+          <h4 class="text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">Latar Belakang & Tantangan</h4>
+          <p id="modal-challenge"></p>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">Solusi & Eksekusi</h4>
+          <p id="modal-solution"></p>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-950/70 border border-zinc-200/80 dark:border-zinc-800">
+          <h4 class="text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-2">Dampak & Poin Kunci</h4>
+          <ul id="modal-highlights" class="space-y-1.5 text-xs sm:text-sm list-disc list-inside text-zinc-700 dark:text-zinc-200"></ul>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-2">Perangkat & Pendekatan</h4>
+          <div id="modal-tags" class="flex flex-wrap gap-2"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       CUSTOM TOAST NOTIFICATION (PENGGANTI ALERT)
+  ========================================================== -->
+  <div
+    id="toast"
+    class="fixed bottom-5 right-5 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300 bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 px-4 py-3 rounded-2xl shadow-xl flex items-center gap-2.5 text-xs sm:text-sm font-medium"
+  >
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 dark:text-emerald-600 shrink-0"></i>
+    <span id="toast-message">Berhasil disalin!</span>
+  </div>
+
+  <!-- =========================================================
+       JAVASCRIPT INTERACTIVITY
+  ========================================================== -->
+  <script>
+    // 1. Inisialisasi Ikon Lucide & Tahun Dinamis
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+      document.getElementById('year-now').textContent = new Date().getFullYear();
+    });
+
+    // 2. Fitur Ganti Foto Profil Lokal (Preview Instan)
+    const photoUploadInput = document.getElementById('photo-upload-input');
+    const heroProfileImg = document.getElementById('hero-profile-img');
+
+    if (photoUploadInput && heroProfileImg) {
+      photoUploadInput.addEventListener('change', (event) => {
+        const file = event.target.files && event.target.files[0];
+        if (!file) return;
+
+        if (!file.type.startsWith('image/')) {
+          showToast('Silakan pilih file gambar yang valid (JPG/PNG/WebP).');
+          return;
+        }
+
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          heroProfileImg.src = e.target.result;
+          heroProfileImg.classList.remove('object-[42%_48%]');
+          heroProfileImg.classList.add('object-center');
+          showToast('Foto profil berhasil diperbarui!');
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // 3. Dark / Light Mode Toggle dengan Penyimpanan Preferensi
+    const htmlEl = document.documentElement;
+    const themeToggleBtn = document.getElementById('theme-toggle');
+
+    function initTheme() {
+      const savedTheme = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+        htmlEl.classList.add('dark');
+      } else {
+        htmlEl.classList.remove('dark');
+      }
+    }
+    initTheme();
+
+    themeToggleBtn.addEventListener('click', () => {
+      htmlEl.classList.toggle('dark');
+      localStorage.setItem('theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+    });
+
+    // 4. Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-link').forEach((link) => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // 5. Scroll Reveal Animation (IntersectionObserver)
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+    );
+    revealElements.forEach((el) => revealObserver.observe(el));
+
+    // 6. Filter Kategori Bento Grid Proyek
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach((b) => {
+          b.classList.remove('active', 'bg-zinc-900', 'text-white', 'dark:bg-zinc-100', 'dark:text-zinc-900', 'font-semibold');
+          b.classList.add('bg-white/80', 'dark:bg-zinc-900', 'border', 'border-zinc-200', 'dark:border-zinc-800', 'text-zinc-600', 'dark:text-zinc-300', 'font-medium');
+        });
+        btn.classList.add('active', 'bg-zinc-900', 'text-white', 'dark:bg-zinc-100', 'dark:text-zinc-900', 'font-semibold');
+        btn.classList.remove('bg-white/80', 'dark:bg-zinc-900', 'border', 'border-zinc-200', 'dark:border-zinc-800', 'text-zinc-600', 'dark:text-zinc-300', 'font-medium');
+
+        const selected = btn.getAttribute('data-filter');
+        projectCards.forEach((card) => {
+          const category = card.getAttribute('data-category');
+          if (selected === 'all' || category === selected) {
+            card.style.display = 'flex';
+            requestAnimationFrame(() => {
+              card.style.opacity = '1';
+              card.style.transform = 'translateY(0)';
+            });
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // 7. Data Studi Kasus & Modal Detail Proyek
+    const projectDetails = {
+      'dropcloud-pos': {
+        badge: 'Bisnis & Sistem',
+        title: 'Sistem POS Web & Sinkronisasi Cloud — Dropcloud Vapestore',
+        subtitle: 'Owner & Web Builder • Juni 2022 – Sekarang',
+        challenge:
+          'Operasional toko ritel membutuhkan pencatatan transaksi cepat, pembaruan katalog barang secara real-time, serta rekapitulasi laporan penjualan harian tanpa terbebani biaya langganan software kasir pihak ketiga.',
+        solution:
+          'Membangun aplikasi Point of Sale (POS) berbasis web menggunakan HTML & JavaScript yang di-host melalui GitHub, terhubung dengan Firebase Firestore sebagai database transaksi langsung, serta Google Apps Script untuk sinkronisasi otomatis ke Google Sheets katalog dan penjualan.',
+        highlights: [
+          'Sinkronisasi dua arah antara antarmuka POS web, Firebase Firestore, dan Google Sheets.',
+          'Otomasi pemotongan stok katalog saat transaksi berhasil diproses.',
+          'Efisiensi operasional harian dan audit keuangan yang transparan sejak 2022.'
+        ],
+        tags: ['HTML & JS', 'Firebase Firestore', 'GitHub', 'Google Apps Script', 'Google Sheets']
+      },
+      noire: {
+        badge: 'Branding & Kreatif',
+        title: 'Noire Parfume Balm',
+        subtitle: 'Brand Strategist & Marketing (Project-Based) • Nov 2025 – Jan 2026',
+        challenge:
+          'Format parfum padat berbentuk stick (balm) memerlukan edukasi penggunaan sekaligus positioning citra merek yang modern dan elegan agar diminati konsumen.',
+        solution:
+          'Merancang strategi branding menyeluruh, narasi komunikasi produk, serta kampanye peluncuran digital untuk memperkuat daya tarik parfum balm format stick.',
+        highlights: [
+          'Perumusan pesan kunci produk yang menonjolkan kepraktisan dan karakter aroma.',
+          'Penyusunan rencana kampanye pemasaran digital selama periode peluncuran.',
+          'Penyelarasan identitas visual produk dengan preferensi pasar target.'
+        ],
+        tags: ['Brand Strategy', 'Stick Balm Campaign', 'Product Positioning', 'Digital Marketing']
+      },
+      'dropcloud-roadmap': {
+        badge: 'Bisnis & Strategi',
+        title: 'Roadmap Strategis 5 Tahun (2026–2031) & Manajemen Keuangan',
+        subtitle: 'Owner / Pengelola Bisnis • Dropcloud Vapestore',
+        challenge:
+          'Memastikan keberlanjutan pertumbuhan bisnis ritel dalam jangka panjang di tengah dinamika pasar serta menjaga kesehatan arus kas usaha.',
+        solution:
+          'Menyusun dokumen perencanaan strategis 5 tahun (2026–2031) yang mencakup target ekspansi, alokasi modal, pengelolaan struktur biaya, dan sistem pembukuan keuangan yang disiplin.',
+        highlights: [
+          'Pemetaan tonggak pertumbuhan bisnis tahunan dari 2026 hingga 2031.',
+          'Penerapan kontrol arus kas, perhitungan HPP, dan evaluasi margin keuntungan berkala.',
+          'Standarisasi alur pengadaan barang dan pengelolaan inventaris.'
+        ],
+        tags: ['5-Year Roadmap', 'Financial Management', 'Cashflow Control', 'Retail Strategy']
+      },
+      'pln-research': {
+        badge: 'Riset Manajemen SDM',
+        title: 'Riset Akademik Manajemen SDM — PT. PLN (Persero) Cabang Ragunan',
+        subtitle: 'Peneliti Mahasiswa S1 Manajemen • IBI Kosgoro 1957',
+        challenge:
+          'Menganalisis faktor-faktor internal organisasi yang paling memengaruhi efektivitas kerja dan kualitas pelayanan pegawai pada instansi layanan publik strategis.',
+        solution:
+          'Melakukan studi empiris mengenai pengaruh Lingkungan Kerja, Service Training, dan Pemberdayaan SDM terhadap kinerja pegawai di PT. PLN (Persero) Cabang Ragunan.',
+        highlights: [
+          'Evaluasi keterkaitan antara pelatihan pelayanan (service training) dan kesiapan kerja pegawai.',
+          'Analisis dampak pemberdayaan SDM serta kondusivitas lingkungan kerja terhadap produktivitas.',
+          'Menghasilkan rekomendasi manajerial berbasis data untuk peningkatan kinerja tim.'
+        ],
+        tags: ['HR Management', 'Service Training', 'Employee Empowerment', 'Academic Research']
+      },
+      'glowpop-clipper': {
+        badge: 'Branding & Kreatif',
+        title: 'Identitas Visual & Konsep Media Sosial — Glowpop & clippercuan10',
+        subtitle: 'Visual Identity & Social Media Concept',
+        challenge:
+          'Membangun karakter visual yang berbeda dan mudah dikenali bagi dua entitas digital—Glowpop (konsep branding & layout) dan clippercuan10 (kanal video clipping).',
+        solution:
+          'Merancang logo kustom, panduan palet warna, tipografi, serta kerangka konsep visual media sosial yang konsisten dan menarik perhatian audiens.',
+        highlights: [
+          'Desain logo dan identitas visual untuk clippercuan10 yang tajam dan mudah terbaca di berbagai ukuran layar.',
+          'Pengembangan konsep layout visual dan arah gaya media sosial untuk Glowpop.',
+          'Konsistensi estetika desain untuk memperkuat daya ingat merek.'
+        ],
+        tags: ['Logo Design', 'Visual Identity', 'Social Media Concept', 'Brand Layout']
+      },
+      popnas: {
+        badge: 'Event Nasional',
+        title: 'Koordinasi Akomodasi Atlet — POPNAS 2025 Jakarta',
+        subtitle: 'Liaison Officer (LO) Akomodasi • 2025',
+        challenge:
+          'Pekan Olahraga Pelajar Nasional (POPNAS) 2025 melibatkan ratusan atlet dan ofisial daerah yang membutuhkan ketepatan penempatan akomodasi dan kelancaran logistik.',
+        solution:
+          'Bertugas sebagai LO Akomodasi untuk mengkoordinasikan kesiapan penginapan, alur kedatangan-kepulangan atlet, serta penyelesaian kendala lapangan secara sigap.',
+        highlights: [
+          'Koordinasi intensif antara panitia pusat, pengelola akomodasi, dan kontingen atlet.',
+          'Manajemen alokasi kamar dan penjadwalan logistik peserta secara tertib.',
+          'Respons cepat dalam menangani kebutuhan akomodasi selama ajang berlangsung.'
+        ],
+        tags: ['Event Operations', 'Athlete Accommodation', 'Liaison Officer', 'National Event']
+      }
+    };
+
+    const modal = document.getElementById('project-modal');
+    const modalPanel = document.getElementById('modal-panel');
+    const closeModalBtn = document.getElementById('close-modal-btn');
+
+    function openProjectModal(key) {
+      const data = projectDetails[key];
+      if (!data) return;
+
+      document.getElementById('modal-badge').textContent = data.badge;
+      document.getElementById('modal-title').textContent = data.title;
+      document.getElementById('modal-subtitle').textContent = data.subtitle;
+      document.getElementById('modal-challenge').textContent = data.challenge;
+      document.getElementById('modal-solution').textContent = data.solution;
+
+      const highlightsEl = document.getElementById('modal-highlights');
+      highlightsEl.innerHTML = data.highlights.map((item) => `<li>${item}</li>`).join('');
+
+      const tagsEl = document.getElementById('modal-tags');
+      tagsEl.innerHTML = data.tags
+        .map(
+          (tag) =>
+            `<span class="px-3 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-800 text-xs font-medium text-zinc-700 dark:text-zinc-300">${tag}</span>`
+        )
+        .join('');
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      requestAnimationFrame(() => {
+        modal.classList.remove('opacity-0');
+        modalPanel.classList.remove('scale-95');
+        modalPanel.classList.add('scale-100');
+      });
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeProjectModal() {
+      modal.classList.add('opacity-0');
+      modalPanel.classList.remove('scale-100');
+      modalPanel.classList.add('scale-95');
+      setTimeout(() => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.style.overflow = '';
+      }, 280);
+    }
+
+    projectCards.forEach((card) => {
+      card.addEventListener('click', () => {
+        const key = card.getAttribute('data-project');
+        openProjectModal(key);
+      });
+    });
+
+    closeModalBtn.addEventListener('click', closeProjectModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeProjectModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+        closeProjectModal();
+      }
+    });
+
+    // 8. Fungsi Salin Teks ke Clipboard + Toast Notification (Tanpa alert)
+    let toastTimeout;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-message');
+      toastMsg.textContent = message;
+
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 3000);
+    }
+
+    function copyToClipboard(text, feedbackMessage) {
+      const tempInput = document.createElement('textarea');
+      tempInput.value = text;
+      tempInput.setAttribute('readonly', '');
+      tempInput.style.position = 'absolute';
+      tempInput.style.left = '-9999px';
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast(feedbackMessage);
+      } catch (err) {
+        showToast('Gagal menyalin teks.');
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    // 9. Form Kontak Interaktif (WhatsApp & Mailto)
+    const contactForm = document.getElementById('contact-form');
+    const sendEmailBtn = document.getElementById('send-email-btn');
+
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('sender-name').value.trim();
+      const topic = document.getElementById('sender-topic').value;
+      const msg = document.getElementById('sender-message').value.trim();
+
+      if (!name || !msg) {
+        showToast('Mohon lengkapi nama dan pesan Anda.');
+        return;
+      }
+
+      const fullText = `Halo Dani, perkenalkan saya *${name}*.\n\n*Topik:* ${topic}\n*Pesan:*\n${msg}`;
+      const waUrl = `https://wa.me/6287786556145?text=${encodeURIComponent(fullText)}`;
+      showToast('Mengarahkan ke WhatsApp...');
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+    });
+
+    sendEmailBtn.addEventListener('click', () => {
+      const name = document.getElementById('sender-name').value.trim() || 'Calon Rekan Kolaborasi';
+      const topic = document.getElementById('sender-topic').value;
+      const msg = document.getElementById('sender-message').value.trim() || 'Halo Dani, saya tertarik berdiskusi lebih lanjut.';
+
+      const subject = `[Portofolio] ${topic} — ${name}`;
+      const body = `Halo Dani Maulana Tsaghof,\n\nPerkenalkan saya ${name}.\n\n${msg}\n\nSalam hangat,\n${name}`;
+      window.location.href = `mailto:dani.10maulana@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    });
+  </script>
+</body>
+</html>
